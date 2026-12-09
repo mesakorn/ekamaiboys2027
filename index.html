@@ -39,10 +39,13 @@ main.wrap{display:flex;flex-direction:column;gap:20px;padding-block:20px 48px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
 .card h2{font-size:20px;font-weight:700;margin-bottom:4px}
 .hint{color:var(--muted);font-size:13px;margin:0}
-.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
-figure{margin:0;min-width:0}
-figure a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-figcaption{font-weight:600;margin-bottom:6px}
+.tabs{margin-top:14px}
+.tabs .seg small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.tabs .seg.on small{color:var(--accent)}
+.chart-panel{margin-top:12px}
+.chart-panel a{display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.chart-panel.jersey a{max-width:860px}
+.chart-panel.oversize a{max-width:520px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 label,.lbl{font-size:13px;font-weight:600}
@@ -110,15 +113,15 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding-bottom:24px
   <section class="card" aria-labelledby="chartTitle">
     <h2 id="chartTitle">ตารางไซส์ (นิ้ว)</h2>
     <p class="hint">กดที่รูปเพื่อดูขนาดเต็ม เสื้อจริงอาจคลาดเคลื่อนจากตาราง ±1 ถึง 2 นิ้ว เพราะใช้ความร้อนสูงถ่ายลายลงบนผ้า</p>
-    <div class="charts-grid">
-      <figure>
-        <figcaption>Jersey-sized (เด็ก 24–32 / ผู้ใหญ่ XS–8XL)</figcaption>
-        <a href="images/size-chart-jersey.jpg" target="_blank" rel="noopener"><img src="images/size-chart-jersey.jpg" alt="ตารางไซส์ Jersey-sized" loading="lazy"></a>
-      </figure>
-      <figure>
-        <figcaption>Oversized (S–3XL)</figcaption>
-        <a href="images/size-chart-oversize.jpg" target="_blank" rel="noopener"><img src="images/size-chart-oversize.jpg" alt="ตารางไซส์ Oversized" loading="lazy"></a>
-      </figure>
+    <div class="seg-row tabs" role="group" aria-label="เลือกดูตารางไซส์">
+      <button type="button" class="seg on" id="tab-jersey" aria-pressed="true">Jersey-sized <small>เด็ก 24–32 / ผู้ใหญ่ XS–8XL</small></button>
+      <button type="button" class="seg" id="tab-oversize" aria-pressed="false">Oversized <small>S–3XL</small></button>
+    </div>
+    <div class="chart-panel jersey" id="panel-jersey">
+      <a href="images/size-chart-jersey.jpg" target="_blank" rel="noopener"><img src="images/size-chart-jersey.jpg" alt="ตารางไซส์ Jersey-sized"></a>
+    </div>
+    <div class="chart-panel oversize" id="panel-oversize" hidden>
+      <a href="images/size-chart-oversize.jpg" target="_blank" rel="noopener"><img src="images/size-chart-oversize.jpg" alt="ตารางไซส์ Oversized"></a>
     </div>
   </section>
 
@@ -253,7 +256,7 @@ function itemRow(item, idx){
 
   var segs = ['jersey', 'oversize'].map(function(k){
     return h('button', { type: 'button', class: 'seg' + (item.style === k ? ' on' : ''), 'aria-pressed': String(item.style === k),
-      onclick: function(){ if (item.style !== k) { item.style = k; item.size = ''; renderItems(); } } }, STYLES[k].label);
+      onclick: function(){ showChart(k); if (item.style !== k) { item.style = k; item.size = ''; renderItems(); } } }, STYLES[k].label);
   });
 
   var nameIn = h('input', { type: 'text', class: 'name-input', id: 'name-' + item.key, maxlength: '14', autocomplete: 'off', autocapitalize: 'characters', placeholder: 'เช่น RUTKUN' });
@@ -385,6 +388,17 @@ function renderSent(){
       h('ul', {}, o.items.map(function(it){ return h('li', {}, itemLine(it)); })));
   }));
 }
+
+/* size chart tabs */
+function showChart(k){
+  ['jersey', 'oversize'].forEach(function(x){
+    $('panel-' + x).hidden = x !== k;
+    $('tab-' + x).classList.toggle('on', x === k);
+    $('tab-' + x).setAttribute('aria-pressed', String(x === k));
+  });
+}
+$('tab-jersey').addEventListener('click', function(){ showChart('jersey'); });
+$('tab-oversize').addEventListener('click', function(){ showChart('oversize'); });
 
 /* wiring */
 ['orderName', 'phone', 'grade', 'code'].forEach(function(id){
