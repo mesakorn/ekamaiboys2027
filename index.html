@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ekamai Boys Jersey Order</title>
+<meta name="description" content="ฟอร์มสั่งเสื้อ Ekamai Boys แบบเฉพาะกิจ เลือกไซส์ ใส่ชื่อและเบอร์ด้านหลัง">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#F3F5FC; --surface:#FFFFFF; --surface2:#EAEEFB; --fg:#0E1330; --muted:#566086;
+  --line:#D3DAF0; --accent:#1D3FD8; --accent-fg:#FFFFFF; --accent-soft:#E2E8FF;
+  --danger:#B3261E; --ok:#16794C; --stripe:rgba(29,63,216,.10);
+  --font-display:'Kanit','Noto Sans Thai',system-ui,sans-serif;
+  --font-body:'Noto Sans Thai','Noto Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0A0F24; --surface:#121A38; --surface2:#1A2448; --fg:#EEF1FF; --muted:#9AA5D1;
+    --line:#26325E; --accent:#6C8CFF; --accent-fg:#0A0F24; --accent-soft:#1B2A63;
+    --danger:#FF8A80; --ok:#5FD6A0; --stripe:rgba(108,140,255,.13);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.2}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background-color:var(--surface);background-image:repeating-linear-gradient(90deg,var(--stripe) 0 2px,transparent 2px 16px);border-bottom:6px solid var(--accent);padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:24px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media (max-width:680px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+.hero h1{font-size:clamp(28px,6vw,42px);font-weight:700;letter-spacing:.01em}
+.hero p.sub{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.hero a.pic{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+main.wrap{display:flex;flex-direction:column;gap:20px;padding-block:20px 48px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.card h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.hint{color:var(--muted);font-size:13px;margin:0}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
+figure{margin:0;min-width:0}
+figure a{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+figcaption{font-weight:600;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+label,.lbl{font-size:13px;font-weight:600}
+label small,.lbl small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],select{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px}
+select:disabled{opacity:.55}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:9px 14px;min-height:42px;font-weight:600}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--danger)}
+.btn.small{min-height:34px;padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
+.items{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.item{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.item-head h3{font-size:16px;font-weight:600}
+.seg-row{display:flex;gap:8px;flex-wrap:wrap}
+.seg{flex:1 1 140px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;min-height:42px;padding:8px 12px;font-weight:600}
+.seg.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
+.num-input{font-family:var(--font-display)!important;font-size:22px!important;font-weight:700;text-align:center;letter-spacing:.04em}
+.name-input{font-family:var(--font-display)!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:20px;font-weight:700}
+.stepper output{min-width:40px;text-align:center;font-family:var(--font-display);font-size:20px;font-weight:700}
+.size-hint{font-size:12.5px;color:var(--muted);min-height:1.4em}
+.add{margin-top:14px;width:100%;border-style:dashed;border-width:1.5px;color:var(--accent);display:flex;flex-direction:column;align-items:center;padding:10px}
+.add small{font-weight:400;color:var(--muted);font-size:12.5px}
+.submit-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.total{font-family:var(--font-display);font-size:18px;font-weight:500}
+.total b{font-size:26px;color:var(--accent)}
+.notice{border-radius:8px;padding:10px 12px;font-size:14px;border:1px solid var(--line);background:var(--surface2)}
+.notice.error{border-color:var(--danger);color:var(--danger)}
+.notice.ok{border-color:var(--ok);color:var(--ok)}
+.notice[hidden]{display:none}
+.sent{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.sent+.sent{margin-top:10px}
+.sent ul{margin:8px 0 0;padding-left:18px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--accent-soft);color:var(--accent)}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding-bottom:24px}
+@media (prefers-reduced-motion:no-preference){.btn,.seg{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Ekamai International School · EIS</p>
+      <h1>Ekamai Boys Jersey</h1>
+      <p class="sub">สั่งเสื้อเฉพาะกิจ กรอกไซส์ ชื่อ และเบอร์ที่ต้องการสกรีนด้านหลัง ผู้จัดจะรวบรวมทุกออเดอร์ส่งโรงงานผลิต</p>
+    </div>
+    <a class="pic" href="images/jersey-design.jpg" target="_blank" rel="noopener" aria-label="ดูรูปแบบเสื้อขนาดเต็ม">
+      <img src="images/jersey-design.jpg" alt="แบบเสื้อ Ekamai Boys ลายทางสีน้ำเงิน ด้านหน้าและด้านหลัง">
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="notice" class="notice" role="status" hidden></div>
+
+  <section class="card" aria-labelledby="chartTitle">
+    <h2 id="chartTitle">ตารางไซส์ (นิ้ว)</h2>
+    <p class="hint">กดที่รูปเพื่อดูขนาดเต็ม เสื้อจริงอาจคลาดเคลื่อนจากตาราง ±1 ถึง 2 นิ้ว เพราะใช้ความร้อนสูงถ่ายลายลงบนผ้า</p>
+    <div class="charts-grid">
+      <figure>
+        <figcaption>Jersey-sized (เด็ก 24–32 / ผู้ใหญ่ XS–8XL)</figcaption>
+        <a href="images/size-chart-jersey.jpg" target="_blank" rel="noopener"><img src="images/size-chart-jersey.jpg" alt="ตารางไซส์ Jersey-sized" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption>Oversized (S–3XL)</figcaption>
+        <a href="images/size-chart-oversize.jpg" target="_blank" rel="noopener"><img src="images/size-chart-oversize.jpg" alt="ตารางไซส์ Oversized" loading="lazy"></a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle">แบบฟอร์มสั่งเสื้อ</h2>
+    <p class="hint">1 ออเดอร์สั่งได้หลายตัว ถ้าต้องการคนละไซส์ คนละชื่อ หรือคนละเบอร์ ให้กด Add more order</p>
+    <div class="grid">
+      <div class="field"><label for="orderName">Order name <small>ชื่อผู้สั่ง</small></label><input type="text" id="orderName" autocomplete="name" maxlength="80" placeholder="ชื่อ-นามสกุล ผู้สั่ง"></div>
+      <div class="field"><label for="phone">Phone number <small>เบอร์โทร</small></label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08x-xxx-xxxx"></div>
+      <div class="field"><label for="grade">Grade/Homeroom <small>ห้องเรียน</small></label><input type="text" id="grade" maxlength="60" placeholder="เช่น Grade 6 / 6A"></div>
+      <div class="field" id="codeField" hidden><label for="code">รหัสกลุ่ม <small>ขอจากผู้จัด</small></label><input type="text" id="code" autocomplete="off" maxlength="40"></div>
+    </div>
+    <div class="items" id="items"></div>
+    <button type="button" class="btn add" id="addItem"><span>+ Add more order</span><small>เพิ่มรายการ (คนละไซส์ / ชื่อ / เบอร์ ในออเดอร์เดียวกัน)</small></button>
+
+    <div class="submit-bar">
+      <div class="total">รวม <b id="totalQty">1</b> ตัว</div>
+      <button type="button" class="btn primary" id="submitBtn">ส่งออเดอร์</button>
+    </div>
+    <p class="hint" id="submitMsg" role="status" style="margin-top:10px"></p>
+  </section>
+
+  <section class="card" id="sentCard" aria-labelledby="sentTitle" hidden>
+    <h2 id="sentTitle">ออเดอร์ที่ส่งจากเครื่องนี้</h2>
+    <p class="hint">เก็บไว้ในเครื่องนี้เพื่อดูเท่านั้น หากต้องการแก้ไขหรือยกเลิก ให้แจ้งผู้จัดพร้อมรหัสออเดอร์</p>
+    <div id="sent" style="margin-top:12px"></div>
+  </section>
+
+  <footer>Ekamai Boys Jersey Order</footer>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+
+var CFG = window.CONFIG || {};
+var RAW = {
+  jersey: { label: 'Jersey-sized', groups: [
+    { name: 'เด็ก · Children', list: [['Kids 24',24,'17'],['Kids 26',26,'18'],['Kids 28',28,'19'],['Kids 30',30,'20'],['Kids 32',32,'21']] },
+    { name: 'ผู้ใหญ่ · Adult', list: [['XS',34,'25'],['S',36,'26'],['M',38,'27'],['L',40,'28'],['XL',42,'29'],['2XL',44,'30'],['3XL',46,'30'],['4XL',48,'30-31'],['5XL',50,'30-31'],['6XL',52,'30-31'],['7XL',54,'30-31'],['8XL',56,'30-31']] }
+  ]},
+  oversize: { label: 'Oversized', groups: [
+    { name: 'Oversized', list: [['S',42,'27'],['M',44,'28'],['L',46,'29'],['XL',48,'30'],['2XL',50,'31'],['3XL',52,'32']] }
+  ]}
+};
+var STYLES = {};
+Object.keys(RAW).forEach(function(k){
+  STYLES[k] = { label: RAW[k].label, groups: RAW[k].groups.map(function(g){
+    return { name: g.name, list: g.list.map(function(s){ return { label: s[0], chest: s[1], length: s[2] }; }) };
+  })};
+});
+function findSize(k, label){
+  var g = STYLES[k].groups;
+  for (var i = 0; i < g.length; i++) for (var j = 0; j < g[i].list.length; j++) if (g[i].list[j].label === label) return g[i].list[j];
+  return null;
+}
+
+function h(tag, props){
+  var el = document.createElement(tag), p = props || {};
+  Object.keys(p).forEach(function(k){
+    var v = p[k];
+    if (k === 'class') el.className = v;
+    else if (k.indexOf('on') === 0) el.addEventListener(k.slice(2), v);
+    else if (v === true) el.setAttribute(k, '');
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  });
+  for (var i = 2; i < arguments.length; i++) {
+    var kids = [].concat(arguments[i]);
+    for (var j = 0; j < kids.length; j++) {
+      var c = kids[j];
+      if (c == null || c === false) continue;
+      el.append(c.nodeType ? c : document.createTextNode(String(c)));
+    }
+  }
+  return el;
+}
+function $(id){ return document.getElementById(id); }
+function rid(){
+  var a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+  for (var i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)];
+  return s;
+}
+function store(key, val){
+  try { if (val === undefined) return JSON.parse(localStorage.getItem(key) || 'null'); localStorage.setItem(key, JSON.stringify(val)); } catch(e){ return null; }
+}
+
+var draft = { orderName: '', phone: '', grade: '', code: '', items: [], pendingId: null };
+var submitting = false, closed = false;
+function newItem(){ return { key: rid(), style: '', size: '', name: '', number: '', qty: 1 }; }
+draft.items.push(newItem());
+
+/* notice */
+var noticeTimer = null;
+function say(text, kind, auto){
+  var n = $('notice');
+  clearTimeout(noticeTimer);
+  if (!text) { n.hidden = true; return; }
+  n.textContent = text; n.className = 'notice' + (kind ? ' ' + kind : ''); n.hidden = false;
+  if (auto) noticeTimer = setTimeout(function(){ n.hidden = true; }, 8000);
+}
+function notConfigured(){ return !CFG.endpoint || /PASTE_YOUR/.test(CFG.endpoint); }
+function baseNotice(){
+  if (notConfigured()) say('ยังไม่ได้ตั้งค่า endpoint ใน config.js (ดู README.md)', 'error');
+  else if (closed) say('ปิดรับออเดอร์แล้ว', 'error');
+  else say('');
+}
+function updateSubmit(){ $('submitBtn').disabled = submitting || closed || notConfigured(); }
+
+/* items */
+function totalQty(){ return draft.items.reduce(function(s, it){ return s + it.qty; }, 0); }
+function updateTotals(){ $('totalQty').textContent = totalQty(); }
+
+function itemRow(item, idx){
+  var sel = h('select', { id: 'size-' + item.key, disabled: !item.style });
+  var hint = h('div', { class: 'size-hint' });
+  function setHint(){
+    var s = item.style && item.size ? findSize(item.style, item.size) : null;
+    hint.textContent = s ? 'อก ' + s.chest + ' นิ้ว · ยาว ' + s.length + ' นิ้ว' : '';
+  }
+  sel.append(h('option', { value: '' }, item.style ? 'เลือกไซส์' : 'เลือกแบบเสื้อก่อน'));
+  if (item.style) {
+    STYLES[item.style].groups.forEach(function(g){
+      var og = h('optgroup', { label: g.name });
+      g.list.forEach(function(s){ og.append(h('option', { value: s.label }, s.label + ' · อก ' + s.chest + '″ · ยาว ' + s.length + '″')); });
+      sel.append(og);
+    });
+  }
+  sel.value = item.size;
+  sel.addEventListener('change', function(){ item.size = sel.value; setHint(); });
+  setHint();
+
+  var segs = ['jersey', 'oversize'].map(function(k){
+    return h('button', { type: 'button', class: 'seg' + (item.style === k ? ' on' : ''), 'aria-pressed': String(item.style === k),
+      onclick: function(){ if (item.style !== k) { item.style = k; item.size = ''; renderItems(); } } }, STYLES[k].label);
+  });
+
+  var nameIn = h('input', { type: 'text', class: 'name-input', id: 'name-' + item.key, maxlength: '14', autocomplete: 'off', autocapitalize: 'characters', placeholder: 'เช่น RUTKUN' });
+  nameIn.value = item.name;
+  nameIn.addEventListener('input', function(){
+    var pos = nameIn.selectionStart;
+    var v = nameIn.value.toUpperCase().replace(/[^A-Z0-9 .'\-]/g, '');
+    if (v !== nameIn.value) { nameIn.value = v; try { nameIn.setSelectionRange(pos, pos); } catch(e){} }
+    item.name = v;
+  });
+  var numIn = h('input', { type: 'text', class: 'num-input', id: 'num-' + item.key, inputmode: 'numeric', maxlength: '2', autocomplete: 'off', placeholder: '23' });
+  numIn.value = item.number;
+  numIn.addEventListener('input', function(){
+    var v = numIn.value.replace(/\D/g, '').slice(0, 2);
+    if (v !== numIn.value) numIn.value = v;
+    item.number = v;
+  });
+
+  var out = h('output', { 'aria-live': 'polite' }, String(item.qty));
+  var minus = h('button', { type: 'button', 'aria-label': 'ลดจำนวน', onclick: function(){ if (item.qty > 1) { item.qty--; out.textContent = item.qty; updateTotals(); } } }, '−');
+  var plus = h('button', { type: 'button', 'aria-label': 'เพิ่มจำนวน', onclick: function(){ if (item.qty < 20) { item.qty++; out.textContent = item.qty; updateTotals(); } } }, '+');
+
+  return h('div', { class: 'item' },
+    h('div', { class: 'item-head' },
+      h('h3', {}, 'รายการที่ ' + (idx + 1)),
+      draft.items.length > 1 ? h('button', { type: 'button', class: 'btn small danger', onclick: function(){
+        draft.items = draft.items.filter(function(x){ return x !== item; }); renderItems(); } }, 'ลบรายการนี้') : null),
+    h('div', { class: 'lbl' }, 'Jersey-sized/Oversized ', h('small', {}, 'เลือกแบบเสื้อ')),
+    h('div', { class: 'seg-row', role: 'group', 'aria-label': 'แบบเสื้อ' }, segs),
+    h('div', { class: 'row2' },
+      h('div', { class: 'field' }, h('label', { for: 'size-' + item.key }, 'Size ', h('small', {}, 'ไซส์')), sel, hint),
+      h('div', { class: 'field' }, h('span', { class: 'lbl' }, 'Quantity ', h('small', {}, 'จำนวน')), h('div', { class: 'stepper' }, minus, out, plus))),
+    h('div', { class: 'row2' },
+      h('div', { class: 'field' }, h('label', { for: 'name-' + item.key }, 'Custom Name ', h('small', {}, 'ชื่อด้านหลัง (ภาษาอังกฤษ)')), nameIn),
+      h('div', { class: 'field' }, h('label', { for: 'num-' + item.key }, 'Custom Number ', h('small', {}, 'เบอร์ 0-99')), numIn)),
+    h('p', { class: 'hint', style: 'margin-top:8px' }, 'ไม่ต้องการสกรีนชื่อหรือเบอร์ เว้นว่างได้'));
+}
+function renderItems(){
+  var box = $('items');
+  box.replaceChildren.apply(box, draft.items.map(itemRow));
+  updateTotals();
+}
+
+/* validate + submit */
+function validate(){
+  if (!draft.orderName.trim()) return 'กรอก Order name';
+  var digits = draft.phone.replace(/\D/g, '');
+  if (digits.length < 9 || digits.length > 12 || !/^[0-9+\-\s()]+$/.test(draft.phone.trim())) return 'ตรวจสอบ Phone number (9-10 หลัก)';
+  if (!draft.grade.trim()) return 'กรอก Grade/Homeroom';
+  if (CFG.requireGroupCode && !draft.code.trim()) return 'กรอกรหัสกลุ่ม (ขอจากผู้จัด)';
+  for (var i = 0; i < draft.items.length; i++) {
+    var it = draft.items[i], p = 'รายการที่ ' + (i + 1) + ': ';
+    if (!it.style) return p + 'เลือก Jersey-sized หรือ Oversized';
+    if (!it.size) return p + 'เลือก Size';
+  }
+  if (totalQty() > 50) return 'สั่งได้ไม่เกิน 50 ตัวต่อออเดอร์';
+  return '';
+}
+
+function post(payload){
+  var ctl = new AbortController();
+  var t = setTimeout(function(){ ctl.abort(); }, 25000);
+  return fetch(CFG.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl.signal })
+    .then(function(r){ return r.json(); })
+    .finally(function(){ clearTimeout(t); });
+}
+
+function errorText(res){
+  switch (res && res.error) {
+    case 'closed': closed = true; baseNotice(); updateSubmit(); return 'ปิดรับออเดอร์แล้ว';
+    case 'bad_code': return 'รหัสกลุ่มไม่ถูกต้อง';
+    case 'busy': return 'ระบบกำลังรับออเดอร์อื่นอยู่ ลองกดส่งอีกครั้ง';
+    case 'invalid': return 'ข้อมูลไม่ถูกต้อง (' + (res.detail || '') + ') ตรวจสอบแล้วลองอีกครั้ง';
+    default: return 'ส่งไม่สำเร็จ ลองอีกครั้ง ถ้ายังไม่ได้ให้แจ้งผู้จัด';
+  }
+}
+
+function submit(){
+  var msg = $('submitMsg');
+  var err = validate();
+  if (err) { msg.textContent = err; msg.style.color = 'var(--danger)'; return; }
+  msg.textContent = ''; msg.style.color = '';
+  if (!draft.pendingId) draft.pendingId = rid();
+  var payload = {
+    id: draft.pendingId,
+    code: draft.code.trim(),
+    orderName: draft.orderName.trim(),
+    phone: draft.phone.trim(),
+    grade: draft.grade.trim(),
+    items: draft.items.map(function(it){ return { style: STYLES[it.style].label, size: it.size, name: it.name.trim(), number: it.number, qty: it.qty }; })
+  };
+  submitting = true; $('submitBtn').textContent = 'กำลังส่ง…'; updateSubmit();
+  post(payload).then(function(res){
+    if (!res || !res.ok) throw res || {};
+    var list = store('sentOrders') || [];
+    list.unshift({ id: payload.id, at: new Date().toISOString(), orderName: payload.orderName, phone: payload.phone, grade: payload.grade, items: payload.items });
+    store('sentOrders', list.slice(0, 30));
+    store('contact', { orderName: payload.orderName, phone: payload.phone, grade: payload.grade });
+    draft.pendingId = null;
+    draft.items = [newItem()];
+    renderItems(); renderSent();
+    say('ส่งออเดอร์เรียบร้อย รหัสออเดอร์ ' + payload.id + ' (จดไว้เผื่อแจ้งผู้จัด)', 'ok');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(function(e){
+    msg.textContent = (e && e.name === 'AbortError') || e instanceof TypeError
+      ? 'เชื่อมต่อไม่ได้หรือช้าเกินไป กดส่งอีกครั้งได้เลย ระบบจะไม่สร้างออเดอร์ซ้ำ'
+      : errorText(e);
+    msg.style.color = 'var(--danger)';
+  }).finally(function(){
+    submitting = false; $('submitBtn').textContent = 'ส่งออเดอร์'; updateSubmit();
+  });
+}
+
+/* sent on this device */
+function itemLine(it){
+  var who = (it.name || it.number) ? ' · ' + [it.name, it.number].filter(Boolean).join(' ') : ' · ไม่สกรีนชื่อ/เบอร์';
+  return it.style + ' · ' + it.size + who + ' · ×' + it.qty;
+}
+function renderSent(){
+  var list = store('sentOrders') || [];
+  $('sentCard').hidden = !list.length;
+  var box = $('sent');
+  box.replaceChildren.apply(box, list.map(function(o){
+    var qty = o.items.reduce(function(s, x){ return s + x.qty; }, 0);
+    var when = ''; try { when = new Date(o.at).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }); } catch(e){}
+    return h('div', { class: 'sent' },
+      h('div', {}, h('strong', {}, o.orderName), ' ', h('span', { class: 'chip' }, qty + ' ตัว'), ' ', h('span', { class: 'chip' }, 'รหัส ' + o.id)),
+      h('div', { class: 'hint' }, o.phone + ' · ' + o.grade + (when ? ' · ' + when : '')),
+      h('ul', {}, o.items.map(function(it){ return h('li', {}, itemLine(it)); })));
+  }));
+}
+
+/* wiring */
+['orderName', 'phone', 'grade', 'code'].forEach(function(id){
+  $(id).addEventListener('input', function(){ draft[id] = $(id).value; });
+});
+$('addItem').addEventListener('click', function(){
+  draft.items.push(newItem()); renderItems();
+  var el = $('size-' + draft.items[draft.items.length - 1].key);
+  if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+$('submitBtn').addEventListener('click', submit);
+
+var c = store('contact');
+if (c) { ['orderName', 'phone', 'grade'].forEach(function(k){ if (c[k]) { $(k).value = c[k]; draft[k] = c[k]; } }); }
+$('codeField').hidden = !CFG.requireGroupCode;
+renderItems(); renderSent(); baseNotice(); updateSubmit();
+
+if (!notConfigured()) {
+  fetch(CFG.endpoint).then(function(r){ return r.json(); }).then(function(s){
+    if (s && s.open === false) { closed = true; baseNotice(); updateSubmit(); }
+  }).catch(function(){});
+}
+})();
+</script>
+</body>
+</html>
