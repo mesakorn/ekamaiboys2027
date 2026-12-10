@@ -147,7 +147,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding-bottom:24px
 
   <section class="card" id="sentCard" aria-labelledby="sentTitle" hidden>
     <h2 id="sentTitle">ออเดอร์ที่ส่งจากเครื่องนี้</h2>
-    <p class="hint">เก็บไว้ในเครื่องนี้เพื่อดูเท่านั้น หากต้องการแก้ไขหรือยกเลิก ให้แจ้งผู้จัดพร้อมรหัสออเดอร์</p>
+    <p class="hint">เก็บไว้ในเครื่องนี้เพื่อดูเท่านั้น หากต้องการแก้ไขหรือยกเลิก ให้แจ้งผู้จัดพร้อม Order # หรือรหัสออเดอร์</p>
     <div id="sent" style="margin-top:12px"></div>
   </section>
 
@@ -353,13 +353,13 @@ function submit(){
   post(payload).then(function(res){
     if (!res || !res.ok) throw res || {};
     var list = store('sentOrders') || [];
-    list.unshift({ id: payload.id, at: new Date().toISOString(), orderName: payload.orderName, phone: payload.phone, grade: payload.grade, items: payload.items });
+    list.unshift({ id: payload.id, orderNo: res.orderNo || null, at: new Date().toISOString(), orderName: payload.orderName, phone: payload.phone, grade: payload.grade, items: payload.items });
     store('sentOrders', list.slice(0, 30));
     store('contact', { orderName: payload.orderName, phone: payload.phone, grade: payload.grade });
     draft.pendingId = null;
     draft.items = [newItem()];
     renderItems(); renderSent();
-    say('ส่งออเดอร์เรียบร้อย รหัสออเดอร์ ' + payload.id + ' (จดไว้เผื่อแจ้งผู้จัด)', 'ok');
+    say('ส่งออเดอร์เรียบร้อย ' + (res.orderNo ? 'Order #' + res.orderNo + ' · ' : '') + 'รหัส ' + payload.id + ' (จดไว้เผื่อแจ้งผู้จัด)', 'ok');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }).catch(function(e){
     msg.textContent = (e && e.name === 'AbortError') || e instanceof TypeError
@@ -384,7 +384,7 @@ function renderSent(){
     var qty = o.items.reduce(function(s, x){ return s + x.qty; }, 0);
     var when = ''; try { when = new Date(o.at).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }); } catch(e){}
     return h('div', { class: 'sent' },
-      h('div', {}, h('strong', {}, o.orderName), ' ', h('span', { class: 'chip' }, qty + ' ตัว'), ' ', h('span', { class: 'chip' }, 'รหัส ' + o.id)),
+      h('div', {}, o.orderNo ? h('span', { class: 'chip' }, 'Order #' + o.orderNo) : null, o.orderNo ? ' ' : null, h('strong', {}, o.orderName), ' ', h('span', { class: 'chip' }, qty + ' ตัว'), ' ', h('span', { class: 'chip' }, 'รหัส ' + o.id)),
       h('div', { class: 'hint' }, o.phone + ' · ' + o.grade + (when ? ' · ' + when : '')),
       h('ul', {}, o.items.map(function(it){ return h('li', {}, itemLine(it)); })));
   }));
