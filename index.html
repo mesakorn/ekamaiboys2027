@@ -24,8 +24,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{overflow-x:hidden;overflow-wrap:anywhere;margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55;padding-bottom:env(safe-area-inset-bottom,0px)}
 h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;line-height:1.2}
 img{max-width:100%;height:auto;display:block}
 .wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -51,7 +51,8 @@ main.wrap{display:flex;flex-direction:column;gap:20px;padding-block:20px 48px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 label,.lbl{font-size:13px;font-weight:600}
 label small,.lbl small{font-weight:400;color:var(--muted)}
-input[type=text],input[type=tel],select{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px}
+/* 16px ขึ้นไป กัน iPhone/Android ซูมหน้าเว็บตอนแตะช่องกรอก ซึ่งทำให้หน้าเลื่อนซ้ายขวา */
+input[type=text],input[type=tel],select{width:100%;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:42px}
 select:disabled{opacity:.55}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button{font:inherit;cursor:pointer}
@@ -63,15 +64,34 @@ button{font:inherit;cursor:pointer}
 .btn.small{min-height:34px;padding:5px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:not-allowed;filter:none}
 .items{display:flex;flex-direction:column;gap:14px;margin-top:16px}
-.item{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.item{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg);min-width:0}
+.item-price{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+.item-price b{font-family:var(--font-display);font-size:18px;color:var(--accent)}
+.prices{margin-top:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.prices div{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;font-size:14px}
+.prices div+div{border-top:1px solid var(--line)}
+.prices b{font-family:var(--font-display);white-space:nowrap}
+.summary{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.summary h3{font-size:16px;font-weight:600;margin-bottom:8px}
+.sum-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.sum-row small{display:block;color:var(--muted);font-size:12.5px}
+.sum-row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pay{display:flex;gap:14px;align-items:center;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.bank-logo{flex:none;width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#138f2d}
+.bank-logo img{width:100%;height:100%;object-fit:contain}
+.bank-logo svg{width:30px;height:30px}
+.pay-info{min-width:0;flex:1}
+.pay-info .bank{font-weight:600}
+.acct{font-family:var(--font-display);font-size:clamp(20px,6vw,26px);font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--accent);margin:2px 0}
+@media (max-width:420px){.pay{flex-wrap:wrap}.pay .btn{width:100%}}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
 .item-head h3{font-size:16px;font-weight:600}
 .seg-row{display:flex;gap:8px;flex-wrap:wrap}
 .seg{flex:1 1 140px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;min-height:42px;padding:8px 12px;font-weight:600}
 .seg.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:12px}
-.num-input{font-family:var(--font-display)!important;font-size:22px!important;font-weight:700;text-align:center;letter-spacing:.04em}
-.name-input{font-family:var(--font-display)!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.num-input{font-family:var(--font-display)!important;font-size:22px!important;font-weight:700;text-align:center;letter-spacing:.08em}
+.name-input{font-family:var(--font-display)!important;font-weight:700;letter-spacing:.04em}
 .stepper{display:flex;align-items:center;gap:6px}
 .stepper button{width:42px;height:42px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:20px;font-weight:700}
 .stepper output{min-width:40px;text-align:center;font-family:var(--font-display);font-size:20px;font-weight:700}
@@ -114,6 +134,11 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding-bottom:24px
   <section class="card" aria-labelledby="chartTitle">
     <h2 id="chartTitle">ตารางไซส์ (นิ้ว)</h2>
     <p class="hint">กดที่รูปเพื่อดูขนาดเต็ม เสื้อจริงอาจคลาดเคลื่อนจากตาราง ±1 ถึง 2 นิ้ว เพราะใช้ความร้อนสูงถ่ายลายลงบนผ้า</p>
+    <div class="prices" aria-label="ราคา">
+      <div><span>Jersey-sized · เด็กทุกไซส์ และผู้ใหญ่ XS–XL</span><b>345 บาท</b></div>
+      <div><span>Jersey-sized · ผู้ใหญ่ 2XL–8XL</span><b>395 บาท</b></div>
+      <div><span>Oversized · ทุกไซส์</span><b>395 บาท</b></div>
+    </div>
     <div class="seg-row tabs" role="group" aria-label="เลือกดูตารางไซส์">
       <button type="button" class="seg on" id="tab-jersey" aria-pressed="true">Jersey-sized <small>เด็ก 24–32 / ผู้ใหญ่ XS–8XL</small></button>
       <button type="button" class="seg" id="tab-oversize" aria-pressed="false">Oversized <small>S–3XL</small></button>
@@ -138,11 +163,32 @@ footer{color:var(--muted);font-size:12.5px;text-align:center;padding-bottom:24px
     <div class="items" id="items"></div>
     <button type="button" class="btn add" id="addItem"><span>+ Add more order</span><small>เพิ่มรายการ (คนละไซส์ / ชื่อ / เบอร์ ในออเดอร์เดียวกัน)</small></button>
 
+    <div class="summary" aria-live="polite">
+      <h3>สรุปยอด</h3>
+      <div id="sumRows"></div>
+    </div>
     <div class="submit-bar">
-      <div class="total">รวม <b id="totalQty">1</b> ตัว</div>
+      <div class="total">รวม <b id="totalQty">1</b> ตัว · <b id="totalAmt">0</b> บาท</div>
       <button type="button" class="btn primary" id="submitBtn">ส่งออเดอร์</button>
     </div>
     <p class="hint" id="submitMsg" role="status" style="margin-top:10px"></p>
+  </section>
+
+  <section class="card" aria-labelledby="payTitle">
+    <h2 id="payTitle">ช่องทางชำระเงิน</h2>
+    <p class="hint">โอนตามยอดรวมของออเดอร์ แล้วแจ้งผู้จัดพร้อม Order #</p>
+    <div class="pay">
+      <div class="bank-logo">
+        <img src="images/kbank-logo.png" alt="ธนาคารกสิกรไทย" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')">
+        <svg hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+      </div>
+      <div class="pay-info">
+        <div class="bank">ธนาคารกสิกรไทย (KBank)</div>
+        <div class="acct" id="acctNo">233-1-41998-5</div>
+        <div>นายธาม สุวรรณกิจ</div>
+      </div>
+      <button type="button" class="btn small" id="copyAcct">คัดลอกเลขบัญชี</button>
+    </div>
   </section>
 
   <section class="card" id="sentCard" aria-labelledby="sentTitle" hidden>
@@ -180,6 +226,15 @@ function findSize(k, label){
   for (var i = 0; i < g.length; i++) for (var j = 0; j < g[i].list.length; j++) if (g[i].list[j].label === label) return g[i].list[j];
   return null;
 }
+
+/* ราคา (บาท) ต้องตรงกับ Code.gs — ฝั่ง Google Sheet คำนวณซ้ำทุกครั้ง */
+var LARGE = ['2XL', '3XL', '4XL', '5XL', '6XL', '7XL', '8XL'];
+function unitPrice(styleLabel, size){
+  if (!styleLabel || !size) return 0;
+  if (styleLabel === 'Oversized') return 395;
+  return LARGE.indexOf(size) === -1 ? 345 : 395;
+}
+function baht(n){ return Number(n).toLocaleString('en-US'); }
 
 function h(tag, props){
   var el = document.createElement(tag), p = props || {};
@@ -234,7 +289,28 @@ function updateSubmit(){ $('submitBtn').disabled = submitting || closed || notCo
 
 /* items */
 function totalQty(){ return draft.items.reduce(function(s, it){ return s + it.qty; }, 0); }
-function updateTotals(){ $('totalQty').textContent = totalQty(); }
+function itemUnit(it){ return it.style ? unitPrice(STYLES[it.style].label, it.size) : 0; }
+function totalAmount(){ return draft.items.reduce(function(s, it){ return s + itemUnit(it) * it.qty; }, 0); }
+function updateTotals(){
+  $('totalQty').textContent = totalQty();
+  $('totalAmt').textContent = baht(totalAmount());
+  var rows = [];
+  draft.items.forEach(function(it, i){
+    var u = itemUnit(it);
+    if (it.pl) {
+      it.pl.replaceChildren(
+        h('span', {}, u ? baht(u) + ' บาท/ตัว × ' + it.qty : 'เลือกแบบเสื้อและไซส์เพื่อดูราคา'),
+        u ? h('b', {}, baht(u * it.qty) + ' บาท') : null);
+    }
+    var who = [it.name.trim(), it.number].filter(Boolean).join(' ');
+    rows.push(h('div', { class: 'sum-row' },
+      h('span', {}, 'รายการที่ ' + (i + 1) + (it.style && it.size ? ' · ' + STYLES[it.style].label + ' ' + it.size : ''),
+        h('small', {}, (who ? who + ' · ' : '') + (u ? baht(u) + ' × ' + it.qty : 'ยังไม่ได้เลือกไซส์'))),
+      h('b', {}, u ? baht(u * it.qty) : '-')));
+  });
+  var box = $('sumRows');
+  box.replaceChildren.apply(box, rows);
+}
 
 function itemRow(item, idx){
   var sel = h('select', { id: 'size-' + item.key, disabled: !item.style });
@@ -252,28 +328,32 @@ function itemRow(item, idx){
     });
   }
   sel.value = item.size;
-  sel.addEventListener('change', function(){ item.size = sel.value; setHint(); });
+  sel.addEventListener('change', function(){ item.size = sel.value; setHint(); updateTotals(); });
   setHint();
+  var pl = h('div', { class: 'item-price' });
+  item.pl = pl;
 
   var segs = ['jersey', 'oversize'].map(function(k){
     return h('button', { type: 'button', class: 'seg' + (item.style === k ? ' on' : ''), 'aria-pressed': String(item.style === k),
       onclick: function(){ showChart(k); if (item.style !== k) { item.style = k; item.size = ''; renderItems(); } } }, STYLES[k].label);
   });
 
-  var nameIn = h('input', { type: 'text', class: 'name-input', id: 'name-' + item.key, maxlength: '14', autocomplete: 'off', autocapitalize: 'characters', placeholder: 'เช่น RUTKUN' });
+  var nameIn = h('input', { type: 'text', class: 'name-input', id: 'name-' + item.key, maxlength: '14', autocomplete: 'off', autocorrect: 'off', spellcheck: 'false', placeholder: 'เช่น Rutkun' });
   nameIn.value = item.name;
   nameIn.addEventListener('input', function(){
     var pos = nameIn.selectionStart;
-    var v = nameIn.value.toUpperCase().replace(/[^A-Z0-9 .'\-]/g, '');
+    var v = nameIn.value.replace(/[^A-Za-z0-9 .'\-]/g, '');
     if (v !== nameIn.value) { nameIn.value = v; try { nameIn.setSelectionRange(pos, pos); } catch(e){} }
     item.name = v;
+    updateTotals();
   });
-  var numIn = h('input', { type: 'text', class: 'num-input', id: 'num-' + item.key, inputmode: 'numeric', maxlength: '2', autocomplete: 'off', placeholder: '23' });
+  var numIn = h('input', { type: 'text', class: 'num-input', id: 'num-' + item.key, inputmode: 'numeric', maxlength: '3', autocomplete: 'off', placeholder: '23' });
   numIn.value = item.number;
   numIn.addEventListener('input', function(){
-    var v = numIn.value.replace(/\D/g, '').slice(0, 2);
+    var v = numIn.value.replace(/\D/g, '').slice(0, 3);
     if (v !== numIn.value) numIn.value = v;
     item.number = v;
+    updateTotals();
   });
 
   var out = h('output', { 'aria-live': 'polite' }, String(item.qty));
@@ -291,9 +371,10 @@ function itemRow(item, idx){
       h('div', { class: 'field' }, h('label', { for: 'size-' + item.key }, 'Size ', h('small', {}, 'ไซส์')), sel, hint),
       h('div', { class: 'field' }, h('span', { class: 'lbl' }, 'Quantity ', h('small', {}, 'จำนวน')), h('div', { class: 'stepper' }, minus, out, plus))),
     h('div', { class: 'row2' },
-      h('div', { class: 'field' }, h('label', { for: 'name-' + item.key }, 'Custom Name ', h('small', {}, 'ชื่อด้านหลัง (ภาษาอังกฤษ)')), nameIn),
-      h('div', { class: 'field' }, h('label', { for: 'num-' + item.key }, 'Custom Number ', h('small', {}, 'เบอร์ 0-99')), numIn)),
-    h('p', { class: 'hint', style: 'margin-top:8px' }, 'ไม่ต้องการสกรีนชื่อหรือเบอร์ เว้นว่างได้'));
+      h('div', { class: 'field' }, h('label', { for: 'name-' + item.key }, 'Custom Name ', h('small', {}, 'ชื่อด้านหลัง (อังกฤษ ตัวเล็ก/ใหญ่ได้)')), nameIn),
+      h('div', { class: 'field' }, h('label', { for: 'num-' + item.key }, 'Custom Number ', h('small', {}, 'เบอร์ 0-999')), numIn)),
+    h('p', { class: 'hint', style: 'margin-top:8px' }, 'ไม่ต้องการสกรีนชื่อหรือเบอร์ เว้นว่างได้'),
+    pl);
 }
 function renderItems(){
   var box = $('items');
@@ -349,17 +430,19 @@ function submit(){
     grade: draft.grade.trim(),
     items: draft.items.map(function(it){ return { style: STYLES[it.style].label, size: it.size, name: it.name.trim(), number: it.number, qty: it.qty }; })
   };
+  var expected = payload.items.reduce(function(s, it){ return s + unitPrice(it.style, it.size) * it.qty; }, 0);
   submitting = true; $('submitBtn').textContent = 'กำลังส่ง…'; updateSubmit();
   post(payload).then(function(res){
     if (!res || !res.ok) throw res || {};
     var list = store('sentOrders') || [];
-    list.unshift({ id: payload.id, orderNo: res.orderNo || null, at: new Date().toISOString(), orderName: payload.orderName, phone: payload.phone, grade: payload.grade, items: payload.items });
+    var total = typeof res.total === 'number' ? res.total : expected;
+    list.unshift({ id: payload.id, orderNo: res.orderNo || null, total: total, at: new Date().toISOString(), orderName: payload.orderName, phone: payload.phone, grade: payload.grade, items: payload.items });
     store('sentOrders', list.slice(0, 30));
     store('contact', { orderName: payload.orderName, phone: payload.phone, grade: payload.grade });
     draft.pendingId = null;
     draft.items = [newItem()];
     renderItems(); renderSent();
-    say('ส่งออเดอร์เรียบร้อย ' + (res.orderNo ? 'Order #' + res.orderNo + ' · ' : '') + 'รหัส ' + payload.id + ' (จดไว้เผื่อแจ้งผู้จัด)', 'ok');
+    say('ส่งออเดอร์เรียบร้อย ' + (res.orderNo ? 'Order #' + res.orderNo + ' · ' : '') + 'ยอดที่ต้องโอน ' + baht(total) + ' บาท · รหัส ' + payload.id + ' (จดไว้เผื่อแจ้งผู้จัด)', 'ok');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }).catch(function(e){
     msg.textContent = (e && e.name === 'AbortError') || e instanceof TypeError
@@ -374,7 +457,8 @@ function submit(){
 /* sent on this device */
 function itemLine(it){
   var who = (it.name || it.number) ? ' · ' + [it.name, it.number].filter(Boolean).join(' ') : ' · ไม่สกรีนชื่อ/เบอร์';
-  return it.style + ' · ' + it.size + who + ' · ×' + it.qty;
+  var u = unitPrice(it.style, it.size);
+  return it.style + ' · ' + it.size + who + ' · ×' + it.qty + (u ? ' · ' + baht(u * it.qty) + ' บาท' : '');
 }
 function renderSent(){
   var list = store('sentOrders') || [];
@@ -382,9 +466,10 @@ function renderSent(){
   var box = $('sent');
   box.replaceChildren.apply(box, list.map(function(o){
     var qty = o.items.reduce(function(s, x){ return s + x.qty; }, 0);
+    var amt = typeof o.total === 'number' ? o.total : o.items.reduce(function(s, x){ return s + unitPrice(x.style, x.size) * x.qty; }, 0);
     var when = ''; try { when = new Date(o.at).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }); } catch(e){}
     return h('div', { class: 'sent' },
-      h('div', {}, o.orderNo ? h('span', { class: 'chip' }, 'Order #' + o.orderNo) : null, o.orderNo ? ' ' : null, h('strong', {}, o.orderName), ' ', h('span', { class: 'chip' }, qty + ' ตัว'), ' ', h('span', { class: 'chip' }, 'รหัส ' + o.id)),
+      h('div', {}, o.orderNo ? h('span', { class: 'chip' }, 'Order #' + o.orderNo) : null, o.orderNo ? ' ' : null, h('strong', {}, o.orderName), ' ', h('span', { class: 'chip' }, qty + ' ตัว'), ' ', h('span', { class: 'chip' }, baht(amt) + ' บาท'), ' ', h('span', { class: 'chip' }, 'รหัส ' + o.id)),
       h('div', { class: 'hint' }, o.phone + ' · ' + o.grade + (when ? ' · ' + when : '')),
       h('ul', {}, o.items.map(function(it){ return h('li', {}, itemLine(it)); })));
   }));
@@ -411,6 +496,11 @@ $('addItem').addEventListener('click', function(){
   if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
 });
 $('submitBtn').addEventListener('click', submit);
+$('copyAcct').addEventListener('click', function(){
+  var btn = $('copyAcct'), txt = '2331419985';
+  function done(ok){ btn.textContent = ok ? 'คัดลอกแล้ว' : 'กดค้างที่เลขบัญชีเพื่อคัดลอก'; setTimeout(function(){ btn.textContent = 'คัดลอกเลขบัญชี'; }, 2500); }
+  try { navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); }); } catch(e){ done(false); }
+});
 
 var c = store('contact');
 if (c) { ['orderName', 'phone', 'grade'].forEach(function(k){ if (c[k]) { $(k).value = c[k]; draft[k] = c[k]; } }); }
